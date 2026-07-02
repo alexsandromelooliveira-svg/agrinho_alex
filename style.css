@@ -1,0 +1,364 @@
+/* ==========================================================================
+   VARIÁVEIS DE CORES E CONFIGURAÇÕES DO AGRINHO 2026
+   ========================================================================== */
+:root {
+    --primary-color: #1b4d3e;     /* Verde Escuro (Agro institucional) */
+    --accent-color: #87c344;      /* Verde Claro / Lima (Sustentabilidade/Futuro) */
+    --accent-hover: #71a636;      /* Tom mais escuro para hover */
+    --bg-light: #f4f9f4;          /* Fundo suave das secções */
+    --bg-card: #ffffff;           /* Fundo dos cartões */
+    --text-main: #333333;         /* Cor do texto principal */
+    --text-muted: #666666;        /* Texto secundário */
+    --border-color: #e0e0e0;      /* Linhas e bordas */
+    --shadow-subtle: 0 4px 15px rgba(0,0,0,0.06);
+    --transition-fast: all 0.3s ease;
+}
+
+/* ==========================================================================
+   RESET E REGRAS GERAIS
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* ==========================================================================
+   CABEÇALHO E NAVEGAÇÃO
+   ========================================================================== */
+header {
+    background-color: var(--primary-color);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.nav-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo h1 {
+    font-size: 26px;
+    color: #ffffff;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.logo span {
+    color: var(--accent-color);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    align-items: center;
+}
+
+nav ul li {
+    margin-left: 25px;
+}
+
+nav ul li a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: var(--transition-fast);
+    position: relative;
+    padding-bottom: 5px;
+}
+
+/* Linha decorativa ao passar o rato nos links */
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--accent-color);
+    transition: var(--transition-fast);
+}
+
+nav ul li a:hover {
+    color: var(--accent-color);
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+/* ==========================================================================
+   BANNER PRINCIPAL (HERO)
+   ========================================================================== */
+.hero {
+    background: linear-gradient(rgba(27, 77, 62, 0.85), rgba(27, 77, 62, 0.95)), 
+                url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?ixlib=rb-4.0.3') no-repeat center center/cover;
+    color: #ffffff;
+    padding: 120px 0;
+    text-align: center;
+}
+
+.hero h2 {
+    font-size: 46px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.hero p {
+    font-size: 20px;
+    max-width: 750px;
+    margin: 0 auto 35px;
+    color: #e0f2f1;
+}
+
+/* Botões */
+.btn {
+    display: inline-block;
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+    padding: 14px 35px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 16px;
+    border-radius: 30px; /* Botão mais arredondado e moderno */
+    box-shadow: 0 4px 15px rgba(135, 195, 68, 0.3);
+    transition: var(--transition-fast);
+}
+
+.btn:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(113, 166, 54, 0.4);
+}
+
+/* ==========================================================================
+   SECÇÕES E TÍTULOS
+   ========================================================================== */
+.section {
+    padding: 80px 0;
+}
+
+.section-title {
+    font-size: 32px;
+    color: var(--primary-color);
+    margin-bottom: 50px;
+    font-weight: 700;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 70px;
+    height: 4px;
+    background-color: var(--accent-color);
+    margin: 12px auto 0;
+    border-radius: 2px;
+}
+
+/* Caixa de Destaque (Tema de 2026) */
+.highlight-box {
+    background-color: #e8f5e9;
+    border-left: 6px solid var(--accent-color);
+    padding: 30px;
+    border-radius: 8px;
+    margin-bottom: 40px;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--primary-color);
+    box-shadow: var(--shadow-subtle);
+}
+
+/* ==========================================================================
+   GRELHA DE CARTÕES (CATEGORIAS)
+   ========================================================================== */
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: var(--bg-card);
+    padding: 35px 25px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-subtle);
+    text-align: center;
+    border-top: 5px solid var(--primary-color);
+    transition: var(--transition-fast);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-top-color: var(--accent-color);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+}
+
+.card h3 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.card p {
+    color: var(--text-muted);
+    font-size: 15px;
+}
+
+/* ==========================================================================
+   CRONOGRAMA (TABELA MODERNA)
+   ========================================================================== */
+.timeline-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--bg-card);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-subtle);
+    margin-top: 30px;
+}
+
+.timeline-table th {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    padding: 18px 24px;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+.timeline-table td {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+
+.timeline-table tr:last-child td {
+    border-bottom: none;
+}
+
+.timeline-table tr:hover td {
+    background-color: #f1f8f5;
+}
+
+/* ==========================================================================
+   RODAPÉ
+   ========================================================================== */
+footer {
+    background-color: #0f3329;
+    color: #a3c2b9;
+    padding: 40px 0;
+    text-align: center;
+    font-size: 14px;
+    border-top: 4px solid var(--accent-color);
+}
+
+footer p {
+    margin-bottom: 8px;
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE (MEDIA QUERIES)
+   ========================================================================== */
+@media (max-width: 992px) {
+    .hero h2 {
+        font-size: 38px;
+    }
+    .section {
+        padding: 60px 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-wrapper {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul li {
+        margin-left: 0;
+    }
+
+    .hero {
+        padding: 80px 0;
+    }
+
+    .hero h2 {
+        font-size: 30px;
+    }
+
+    .hero p {
+        font-size: 18px;
+    }
+
+    /* Transformar tabela em blocos legíveis para telemóvel */
+    .timeline-table, .timeline-table thead, .timeline-table tbody, .timeline-table th, .timeline-table td, .timeline-table tr {
+        display: block;
+    }
+
+    .timeline-table thead {
+        display: none; /* Esconde o cabeçalho em ecrãs muito pequenos */
+    }
+
+    .timeline-table tr {
+        margin-bottom: 15px;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 10px;
+        background: #fff;
+    }
+
+    .timeline-table td {
+        border: none;
+        padding: 8px 10px;
+        text-align: left;
+    }
+    
+    .timeline-table td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        display: block;
+        color: var(--primary-color);
+        font-size: 12px;
+        text-transform: uppercase;
+    }
+}

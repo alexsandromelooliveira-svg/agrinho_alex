@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programa Agrinho 2026</title>
+    <style>
+        /* Estilos Gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f9f4;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Cabeçalho e Navegação */
+        header {
+            background-color: #1b4d3e;
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #87c344;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #87c344;
+        }
+
+        /* Banner Principal (Hero Section) */
+        .hero {
+            background: linear-gradient(rgba(27, 77, 62, 0.8), rgba(27, 77, 62, 0.9)), url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?ixlib=rb-4.0.3') no-repeat center center/cover;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #87c344;
+            color: #1b4d3e;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #71a636;
+            transform: translateY(-2px);
+        }
+
+        /* Seção sobre o Tema */
+        .section {
+            padding: 60px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 28px;
+            color: #1b4d3e;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: #87c344;
+            margin: 10px auto 0;
+        }
+
+        .highlight-box {
+            background-color: #e8f5e9;
+            border-left: 5px solid #87c344;
+            padding: 25px;
+            border-radius: 4px;
+            margin-bottom: 40px;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        /* Categorias do Concurso */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            border-top: 4px solid #1b4d3e;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-top-color: #87c344;
+        }
+
+        .card h3 {
+            color: #1b4d3e;
+            margin-bottom: 10px;
+        }
+
+        /* Cronograma (Tabela) */
+        .timeline-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-top: 20px;
+        }
+
+        .timeline-table th, .timeline-table td {
+            padding: 15px 20px;
+            text-align: left;
+        }
+
+        .timeline-table th {
+            background-color: #1b4d3e;
+            color: white;
+        }
+
+        .timeline-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: #113328;
+            color: #b3c6c0;
+            padding: 30px 0;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .nav-wrapper {
+                flex-direction: column;
+                gap: 15px;
+            }
+            nav ul {
+                padding: 0;
+            }
+            .hero h2 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <header>
+        <div class="container nav-wrapper">
+            <div class="logo">
+                <h1>Programa <span>Agrinho 2026</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#categorias">Categorias</a></li>
+                    <li><a href="#cronograma">Cronograma</a></li>
+                    <li><a href="#premios">Premiação</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Banner Principal -->
+    <section class="hero">
+        <div class="container">
+            <h2>O campo e a cidade conectados pela educação</h2>
+            <p>Despertando o pensamento crítico, a inovação e o protagonismo de crianças, jovens e educadores.</p>
+            <a href="#cronograma" class="btn">Ver Fases do Concurso</a>
+        </div>
+    </section>
+
+    <!-- Sobre o Tema -->
+    <section id="sobre" class="section container">
+        <h2 class="section-title text-center">Tema do Ano</h2>
+        <div class="highlight-box text-center">
+            "Agro forte, futuro sustentável: equilíbrio entre produção e meio ambiente"
+        </div>
+        <p class="text-center" style="max-width: 800px; margin: 0 auto;">
+            O Programa Agrinho incentiva alunos e professores a desenvolverem soluções práticas, criativas e tecnológicas para os desafios da sustentabilidade, mostrando que a produção de alimentos e o cuidado com a natureza andam lado a lado.
+        </p>
+    </section>
+
+    <!-- Categorias -->
+    <section id="categories" style="background-color: #eff6ef;" class="section">
+        <div class="container">
+            <h2 class="section-title text-center">Categorias em Destaque</h2>
+            <div class="categories-grid">
+                <div class="card">
+                    <h3>Robótica / AgroRobótica</h3>
+                    <p>Desenvolvimento de protótipos e sistemas automatizados usando materiais sustentáveis aplicados ao campo.</p>
+                </div>
+                <div class="card">
+                    <h3>Redação</h3>
+                    <p>Expressão de ideias e conexões entre o campo e a cidade por meio da escrita criativa e poética.</p>
+                </div>
+                <div class="card">
+                    <h3>Desenho</h3>
+                    <p>Espaço para os alunos mais jovens expressarem visualmente o que entendem sobre a sustentabilidade e o agro.</p>
+                </div>
+                <div class="card">
+                    <h3>Experiência Pedagógica</h3>
+                    <p>Categoria dedicada aos relatos de professores que transformaram suas salas de aula com projetos inovadores.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cronograma -->
+    <section id="cronograma" class="section container">
+        <h2 class="section-title text-center">Etapas do Concurso</h2>
+        <table class="timeline-table">
+            <thead>
+                <tr>
+                    <th>Etapa</th>
+                    <th>Período / Prazos</th>
+                    <th>Descrição</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Etapa Escolar</strong></td>
+                    <td>Até 08 de Junho de 2026</td>
+                    <td>Elaboração e seleção interna dos projetos e trabalhos de cada escola.</td>
+                </tr>
+                <tr>
+                    <td><strong>Etapa Regional</strong></td>
+                    <td>15 a 22 de Junho de 2026</td>
+                    <td>Inscrição do melhor projeto de cada escola para a avaliação dos Núcleos Regionais.</td>
+                </tr>
+                <tr>
+                    <td><strong>Etapa Estadual</strong></td>
+                    <td>27 de Julho a 06 de Agosto de 2026</td>
+                    <td>Avaliação final dos projetos finalistas pela banca estadual.</td>
+                </tr>
+                <tr>
+                    <td><strong>Premiação Oficial</strong></td>
+                    <td>Novembro de 2026</td>
+                    <td>Grande evento de encerramento e entrega de prêmios em Curitiba.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Premiação -->
+    <section id="premios" style="background-color: #1b4d3e; color: white;" class="section">
+        <div class="container text-center">
+            <h2 class="section-title text-center" style="color: white;">Reconhecimento e Prêmios</h2>
+            <p style="margin-bottom: 30px; font-size: 18px;">
+                O aprendizado no Agrinho vem acompanhado de valorização para alunos, professores e escolas!
+            </p>
+            <div class="categories-grid" style="color: #333;">
+                <div class="card">
+                    <h3>Alunos Vencedores</h3>
+                    <p>Prêmios incríveis como smartphones de última geração para os melhores projetos estaduais.</p>
+                </div>
+                <div class="card">
+                    <h3>Professores Orientadores</h3>
+                    <p>Reconhecimento pelo engajamento pedagógico com premiações em smartphones e notebooks.</p>
+                </div>
+                <div class="card">
+                    <h3>Escolas e Gestores</h3>
+                    <p>Destaque e certificação para as instituições que mais impulsionaram a tecnologia e a sustentabilidade.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Programa Agrinho. Parceria entre o Sistema SENAR e as Secretarias de Educação.</p>
+            <p style="margin-top: 5px; font-size: 12px; color: #71a636;">Página institucional demonstrativa baseada nas diretrizes oficiais de 2026.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
